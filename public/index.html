@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#070b12">
+  <meta name="description" content="GOKU 24/7 — Rules-based WinGo auto-bet control terminal with live trends, signals, and risk guards.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2322d3ee'/%3E%3Cpath d='M16 7l7 3v5c0 4.5-3 8.3-7 9.5-4-1.2-7-5-7-9.5v-5l7-3z' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <title>GOKU 24/7</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=20261229e">
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;display:none" aria-hidden="true">
+  <symbol id="ic-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+  <symbol id="ic-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+  <symbol id="ic-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="ic-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></symbol>
+  <symbol id="ic-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="ic-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+  <symbol id="ic-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
+  <symbol id="ic-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/><line x1="18" y1="16" x2="22" y2="16"/></symbol>
+  <symbol id="ic-cpu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></symbol>
+  <symbol id="ic-history" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></symbol>
+  <symbol id="ic-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+  <symbol id="ic-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></symbol>
+  <symbol id="ic-trend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></symbol>
+  <symbol id="ic-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="ic-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></symbol>
+  <symbol id="ic-play" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></symbol>
+  <symbol id="ic-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></symbol>
+  <symbol id="ic-stop" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="1.5"/></symbol>
+  <symbol id="ic-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+  <symbol id="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+  <symbol id="ic-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="ic-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="ic-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+  <symbol id="ic-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></symbol>
+  <symbol id="ic-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+  <symbol id="ic-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></symbol>
+  <symbol id="ic-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></symbol>
+  <symbol id="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="ic-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+</svg>
+
+<div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+<!-- ═══ ACCESS KEY GATE ═══ -->
+<section id="page-key" class="page active">
+  <div class="auth-shell">
+    <div class="auth-card">
+      <div class="brand-mark"><svg width="26" height="26"><use href="#ic-shield"/></svg></div>
+      <h1 class="auth-title">GOKU 24/7</h1>
+      <p class="auth-sub">Server-side auto-bet terminal</p>
+      <form onsubmit="event.preventDefault(); checkKey();">
+        <div class="field">
+          <label for="keyInput">Access Key</label>
+          <div class="input-icon-wrap">
+            <svg width="16" height="16"><use href="#ic-key"/></svg>
+            <input id="keyInput" type="text" placeholder="Enter your key" autocomplete="off" maxlength="40">
+          </div>
+        </div>
+        <button id="btnUnlock" type="submit" class="btn btn-primary btn-lg btn-block">
+          <svg width="17" height="17"><use href="#ic-lock"/></svg>
+          <span>Unlock Terminal</span>
+        </button>
+      </form>
+      <div id="keyMsg" class="msg"></div>
+      <div id="keyInfo" class="field-hint" style="margin-top:10px"></div>
+      <div class="auth-foot">
+        <svg width="13" height="13"><use href="#ic-shield"/></svg>
+        <span>Server-verified session · MySQL license protected</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SITE LOGIN ═══ -->
+<section id="page-login" class="page">
+  <div class="auth-shell">
+    <div class="auth-card">
+      <div class="brand-mark"><svg width="25" height="25"><use href="#ic-zap"/></svg></div>
+      <h1 class="auth-title">Login to Continue</h1>
+      <p class="auth-sub">Sign in with your game account</p>
+
+      <div class="field">
+        <label for="url"><svg width="12" height="12"><use href="#ic-link"/></svg> Site URL</label>
+        <input id="url" type="url" value="https://www.khelv11.com" placeholder="https://site.com/#/login" autocomplete="url">
+      </div>
+      <div class="field">
+        <label for="user"><svg width="12" height="12"><use href="#ic-user"/></svg> Phone / Email</label>
+        <input id="user" type="text" placeholder="9876543210" autocomplete="username">
+      </div>
+      <div class="field">
+        <label for="pass"><svg width="12" height="12"><use href="#ic-lock"/></svg> Password</label>
+        <input id="pass" type="password" placeholder="••••••••" autocomplete="current-password">
+      </div>
+
+      <div class="btn-row" style="margin-top:18px">
+        <button class="btn btn-primary btn-lg" id="btnLogin" onclick="doLoginOnly()">
+          <svg width="16" height="16"><use href="#ic-send"/></svg><span>Sign In</span>
+        </button>
+        <button class="btn btn-ghost btn-lg" id="btnCancel" onclick="doCancel()" style="display:none">
+          <svg width="16" height="16"><use href="#ic-x"/></svg><span>Cancel</span>
+        </button>
+      </div>
+      <div id="loginMsg" class="msg"></div>
+    </div>
+</section>
+
+<!-- ═══ MAIN TERMINAL ═══ -->
+<section id="page-main" class="page">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-logo"><svg width="19" height="19"><use href="#ic-zap"/></svg></div>
+        <div>
+          <div class="sidebar-title">GOKU 24/7</div>
+          <div class="sidebar-sub">Auto-Bet Terminal</div>
+        </div>
+      </div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-tab="overview" onclick="switchTab('overview')">
+          <svg width="18" height="18"><use href="#ic-home"/></svg><span>Overview</span>
+        </button>
+        <button class="nav-item" data-tab="strategy" onclick="switchTab('strategy')">
+          <svg width="18" height="18"><use href="#ic-sliders"/></svg><span>Strategy</span>
+        </button>
+        <button class="nav-item" data-tab="signals" onclick="switchTab('signals')">
+          <svg width="18" height="18"><use href="#ic-cpu"/></svg><span>Signals</span>
+        </button>
+        <button class="nav-item" data-tab="history" onclick="switchTab('history')">
+          <svg width="18" height="18"><use href="#ic-history"/></svg><span>History &amp; Logs</span>
+        </button>
+        <button class="nav-item" data-tab="settings" onclick="switchTab('settings')">
+          <svg width="18" height="18"><use href="#ic-settings"/></svg><span>Settings &amp; Live</span>
+        </button>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="env-chip">
+          <span>Telegram</span>
+          <span id="sideTgState" class="badge loss">OFF</span>
+        </div>
+        <div class="env-chip">
+          <span>Uptime</span>
+          <span id="sideUptime" class="mono">0m</span>
+        </div>
+        <button class="btn btn-ghost btn-sm btn-block" onclick="showPage('login')">
+          <svg width="14" height="14"><use href="#ic-user"/></svg><span>Account Login</span>
+        </button>
+        <button class="btn btn-danger btn-sm btn-block" onclick="logoutToKey()">
+          <svg width="14" height="14"><use href="#ic-logout"/></svg><span>Lock Terminal</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="mobile-brand">
+            <div class="sidebar-logo" style="width:32px;height:32px;border-radius:9px"><svg width="16" height="16"><use href="#ic-zap"/></svg></div>
+          </div>
+          <h1 id="topbarTitle" class="topbar-title">Overview</h1>
+        </div>
+        <div class="topbar-right">
+          <span id="envBadge" class="status-pill running">LIVE</span>
+          <span id="botPill" class="status-pill"><span class="dot"></span><span id="botPillText">IDLE</span></span>
+          <button class="btn-icon danger" onclick="logoutToKey()" title="Lock terminal">
+            <svg width="16" height="16"><use href="#ic-logout"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <!-- ─── TAB 1: OVERVIEW ─── -->
+        <div id="tab-overview" class="tab-panel active">
+          <div class="stack">
+            <div id="stopBanner" class="alert-banner" role="status">
+              <svg width="16" height="16"><use href="#ic-alert"/></svg>
+              <span id="stopBannerText"></span>
+            </div>
+
+            <div class="hero-card">
+              <div class="hero-top">
+                <div>
+                  <div class="hero-label">
+                    <svg width="13" height="13"><use href="#ic-wallet"/></svg>
+                    <span id="heroBalLabel">Wallet Balance</span>
+                    <button class="btn-icon" style="width:26px;height:26px;margin-left:6px" onclick="refreshBalance(true)" title="Refresh wallet balance">
+                      <svg width="13" height="13"><use href="#ic-refresh"/></svg>
+                    </button>
+                  </div>
+                  <div id="walletBal" class="hero-balance">—</div>
+                  <div class="hero-meta">
+                    <span id="balUpdated">Connect browser or start bot</span>
+                    <span>•</span>
+                    <span>Period <strong id="lastIssue" class="mono">—</strong></span>
+                  </div>
+                  <div class="session-row">
+                    <span class="session-label">Telegram Session</span>
+                    <button id="sessionIdBtn" class="session-badge" onclick="copySession()" title="Click to copy /attach command">—</button>
+                  </div>
+                </div>
+                <div class="countdown-box">
+                  <div class="countdown-top">
+                    <span id="cdGameLabel" class="countdown-lbl">WinGo 30s</span>
+                    <span id="cdSec" class="countdown-sec">--s</span>
+                  </div>
+                  <div class="progress-track">
+                    <div id="cdFill" class="progress-fill"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="hero-actions">
+                <div class="mode-switch" role="group" aria-label="Execution mode">
+                  <button id="swLive" type="button" onclick="setDryRun(false)">Live</button>
+                </div>
+                <button id="btnStart" class="btn btn-success" onclick="doStart()">
+                  <svg width="15" height="15"><use href="#ic-play"/></svg><span>Start Bot</span>
+                </button>
+                <button id="btnPause" class="btn btn-warning" onclick="doTogglePause()" disabled>
+                  <svg width="15" height="15"><use href="#ic-pause"/></svg><span id="btnPauseText">Pause</span>
+                </button>
+                <button id="btnStop" class="btn btn-danger" onclick="doStop()">
+                  <svg width="15" height="15"><use href="#ic-stop"/></svg><span>Stop</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="grid-kpi">
+              <div class="kpi">
+                <div class="kpi-top">
+                  <span class="kpi-label">Total P / L</span>
+                  <span class="kpi-ic sky"><svg width="16" height="16"><use href="#ic-trend"/></svg></span>
+                </div>
+                <div id="pnlVal" class="kpi-val">₹0.00</div>
+                <div id="roiSub" class="kpi-sub">ROI 0.0% · Wagered ₹0</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-top">
+                  <span class="kpi-label">Win Rate</span>
+                  <span class="kpi-ic emerald"><svg width="16" height="16"><use href="#ic-trophy"/></svg></span>
+                </div>
+                <div id="winRateVal" class="kpi-val">0.0%</div>
+                <div id="wlVal" class="kpi-sub">0W / 0L · Max W 0</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-top">
+                  <span class="kpi-label">Next Stake</span>
+                  <span class="kpi-ic amber"><svg width="16" height="16"><use href="#ic-zap"/></svg></span>
+                </div>
+                <div id="nextStake" class="kpi-val">₹10</div>
+                <div id="stakeSub" class="kpi-sub">Rounds 0 · Martingale</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-top">
+                  <span class="kpi-label">Loss Guard</span>
+                  <span class="kpi-ic red"><svg width="16" height="16"><use href="#ic-shield"/></svg></span>
+                </div>
+                <div id="lossGuardVal" class="kpi-val">0 / 5</div>
+                <div id="ddSub" class="kpi-sub">Max DD ₹0.00</div>
+              </div>
+            </div>
+
+            <div class="grid-2 grid-2-wide">
+              <div class="card">
+                <div class="card-head">
+                  <h2 class="card-title"><svg width="15" height="15"><use href="#ic-trend"/></svg> Equity Curve</h2>
+                  <span id="chartPeak" class="badge info">Peak ₹0.00</span>
+                </div>
+                <div class="chart-wrap" id="equityWrap">
+                  <div class="chart-empty">
+                    <svg width="24" height="24"><use href="#ic-trend"/></svg>
+                    <span>Start the bot to plot live P/L</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <h2 class="card-title"><svg width="15" height="15"><use href="#ic-target"/></svg> Live Position</h2>
+                  <span id="pendingBadge" class="badge info">IDLE</span>
+                </div>
+                <div class="kv-list">
+                  <div class="kv-row"><span class="kv-k">Pending Bet</span><span id="pendingBet" class="kv-v">—</span></div>
+                  <div class="kv-row"><span class="kv-k">Active Mode</span><span id="ovMode" class="kv-v">rules</span></div>
+                  <div class="kv-row"><span class="kv-k">Biggest Win</span><span id="statBigWin" class="kv-v pos">₹0.00</span></div>
+                  <div class="kv-row"><span class="kv-k">Biggest Loss</span><span id="statBigLoss" class="kv-v neg">₹0.00</span></div>
+                  <div class="kv-row"><span class="kv-k">Avg Stake</span><span id="statAvgStake" class="kv-v">₹0.00</span></div>
+                  <div class="kv-row"><span class="kv-k">Skipped Rounds</span><span id="statSkipped" class="kv-v">0</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h2 class="card-title"><svg width="15" height="15"><use href="#ic-history"/></svg> Recent WinGo Draws</h2>
+                <span id="streakPill" class="badge info">Streak —</span>
+              </div>
+              <div id="trendStrip" class="trend-strip">
+                <span style="color:var(--dim);font-size:12.5px">Loading live draw history…</span>
+              </div>
+              <div class="ratio-bar">
+                <div id="ratioBig" class="ratio-big" style="width:50%"></div>
+                <div id="ratioSmall" class="ratio-small" style="width:50%"></div>
+              </div>
+              <div class="ratio-legend">
+                <span id="legendBig" style="color:var(--amber-2)">BIG 50.0%</span>
+                <span id="legendSmall" style="color:var(--cyan-2)">SMALL 50.0%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── TAB 2: STRATEGY ─── -->
+        <div id="tab-strategy" class="tab-panel">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head">
+                <h2 class="card-title"><svg width="15" height="15"><use href="#ic-sliders"/></svg> Strategy Engine</h2>
+                <button class="btn btn-ghost btn-sm" onclick="saveBotSettings()">Save Defaults</button>
+              </div>
+              <div class="field-grid">
+                <div class="field">
+                  <label for="gameCode">Game Room</label>
+                  <select id="gameCode" onchange="refreshDraws()">
+                    <option value="WinGo_30S">WinGo 30s</option>
+                    <option value="WinGo_1M">WinGo 1min</option>
+                    <option value="WinGo_3M">WinGo 3min</option>
+                    <option value="WinGo_5M">WinGo 5min</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="mode">Signal Mode</label>
+                  <select id="mode" style="display:none"><option value="ai" selected>Rules</option></select>
+                </div>
+              </div>
+              <div class="field-grid-3">
+                <div class="field">
+                  <label for="streakLen">Streak Len</label>
+                  <input id="streakLen" type="number" value="1" min="1" max="12">
+                </div>
+                <div class="field">
+                  <label for="progression">Progression</label>
+                  <select id="progression" onchange="updateSeqPreview()">
+                    <option value="martingale">Martingale</option>
+                    <option value="flat">Flat Stake</option>
+                    <option value="dalembert">D'Alembert</option>
+                    <option value="anti-martingale">Paroli (Win×)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="aiMinConfidence">Min Conf (%)</label>
+                  <input id="aiMinConfidence" type="number" value="15" min="0" max="95" step="5">
+                </div>
+              </div>
+              <div class="field-grid-3">
+                <div class="field">
+                  <label for="baseAmount">Base ₹</label>
+                  <input id="baseAmount" type="number" value="10" min="1" step="1" oninput="updateSeqPreview()">
+                </div>
+                <div class="field">
+                  <label for="martingaleMult">Multiplier ×</label>
+                  <input id="martingaleMult" type="number" value="2" min="1" step="0.5" oninput="updateSeqPreview()">
+                </div>
+                <div class="field">
+                  <label for="maxStake">Max Stake ₹</label>
+                  <input id="maxStake" type="number" value="200" min="1" step="1" oninput="updateSeqPreview()">
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="sequenceInput">Custom Bet Sequence (overrides progression)</label>
+                <input id="sequenceInput" type="text" placeholder="e.g. 10, 20, 45, 95, 200" oninput="updateSeqPreview()" autocomplete="off">
+                <div class="seq-table-wrap">
+                  <div id="seqSummary" class="seq-summary">
+                    <span>Enter comma-separated stakes or use progression above</span>
+                  </div>
+                  <div id="seqChips" class="seq-chips"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="stack">
+              <div class="card">
+                <div class="card-head">
+                  <h2 class="card-title"><svg width="15" height="15"><use href="#ic-shield"/></svg> Risk Guards &amp; Timing</h2>
+                  <span class="badge info">Auto-Stop</span>
+                </div>
+                <div class="field-grid">
+                  <div class="field">
+                    <label for="takeProfit">Take Profit ₹ (0 = off)</label>
+                    <input id="takeProfit" type="number" value="0" min="0" step="10">
+                  </div>
+                  <div class="field">
+                    <label for="stopLoss">Stop Loss ₹ (0 = off)</label>
+                    <input id="stopLoss" type="number" value="0" min="0" step="10">
+                  </div>
+                </div>
+                <div class="field-grid">
+                  <div class="field">
+                    <label for="maxLossStreak">Max Loss Streak</label>
+                    <input id="maxLossStreak" type="number" value="5" min="1" max="30" oninput="updateSeqPreview()">
+                  </div>
+                  <div class="field">
+                    <label for="maxRounds">Max Rounds (0 = unlimited)</label>
+                    <input id="maxRounds" type="number" value="0" min="0" step="1">
+                  </div>
+                </div>
+                <div class="field-grid">
+                  <div class="field">
+                    <label for="minTimeLeft">Min Time Left (sec)</label>
+                    <input id="minTimeLeft" type="number" value="5" min="0" max="60">
+                  </div>
+                  <div class="field">
+                    <label for="betDelayMs">Bet Delay (ms)</label>
+                    <input id="betDelayMs" type="number" value="600" min="0" max="5000" step="100">
+                  </div>
+                </div>
+                <div class="btn-row" style="margin-top:8px">
+                  <button class="btn btn-success btn-lg" onclick="doStart()">
+                    <svg width="16" height="16"><use href="#ic-play"/></svg><span>Launch Bot</span>
+                  </button>
+                  <button class="btn btn-danger btn-lg" onclick="doStop()">
+                    <svg width="16" height="16"><use href="#ic-stop"/></svg><span>Emergency Stop</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <h2 class="card-title"><svg width="15" height="15"><use href="#ic-trend"/></svg> Session Summary</h2>
+                </div>
+                <div class="kv-list">
+                  <div class="kv-row"><span class="kv-k">Total Wagered</span><span id="statWagered" class="kv-v">₹0.00</span></div>
+                  <div class="kv-row"><span class="kv-k">Total Won</span><span id="statWon" class="kv-v pos">₹0.00</span></div>
+                  <div class="kv-row"><span class="kv-k">Total Lost</span><span id="statLost" class="kv-v neg">₹0.00</span></div>
+                  <div class="kv-row"><span class="kv-k">Best Win Streak</span><span id="statMaxWin" class="kv-v">0</span></div>
+                  <div class="kv-row"><span class="kv-k">Worst Loss Streak</span><span id="statMaxLoss" class="kv-v">0</span></div>
+                  <div class="kv-row"><span class="kv-k">Max Drawdown</span><span id="statDD" class="kv-v neg">₹0.00</span></div>
+                </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h2 class="card-title"><svg width="15" height="15"><use href="#ic-history"/></svg> Live Bet Results</h2>
+                <span id="betFeedBadge" class="badge info">—</span>
+              </div>
+              <div id="betFeed" class="bet-feed">
+                <div class="empty-state">
+                  <svg width="24" height="24"><use href="#ic-history"/></svg>
+                  <strong>No bets yet</strong>
+                  <span>Start the bot to see results here</span>
+                </div>
+              </div>
+            </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── TAB 3: SIGNALS ─── -->
+        <div id="tab-signals" class="tab-panel">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head">
+                <h2 class="card-title"><svg width="15" height="15"><use href="#ic-cpu"/></svg> Prediction Signal</h2>
+                <span id="aiSourceBadge" class="badge info">READY</span>
+              </div>
+              <div class="signal-hero">
+                <div>
+                  <div class="field-hint" style="margin:0 0 6px;text-transform:uppercase;letter-spacing:.06em;font-weight:700">Suggested Side</div>
+                  <div id="aiChoice" class="signal-choice">—</div>
+                </div>
+                <div style="text-align:right">
+                  <div class="field-hint" style="margin:0 0 4px;text-transform:uppercase;letter-spacing:.06em;font-weight:700">Confidence</div>
+                  <div id="aiConf" class="mono" style="font-size:28px;font-weight:800;color:var(--cyan-2)">0%</div>
+                </div>
+              </div>
+              <div class="conf-bar-track"><div id="aiConfBar" class="conf-bar-fill"></div></div>
+              <div id="aiReason" class="field-hint" style="margin:0 0 12px">Run Rules Ensemble to preview a signal.</div>
+              <div class="btn-row" style="margin-bottom:14px">
+                <button id="btnRunLocal" class="btn btn-primary btn-sm" onclick="runLocalPredict()">
+                  <svg width="14" height="14"><use href="#ic-trend"/></svg><span>Run Ensemble</span>
+                </button>
+              </div>
+              <div id="aiModels"></div>
+            </div>
+
+            <div class="stack">
+              <div class="card">
+                <div class="card-head">
+                  <h2 class="card-title"><svg width="15" height="15"><use href="#ic-trend"/></svg> Number Frequency (0–9)</h2>
+                  <span id="hotColdBadge" class="badge info">Hot — · Cold —</span>
+                </div>
+                <div id="freqGrid" class="freq-grid"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── TAB 4: HISTORY ─── -->
+        <div id="tab-history" class="tab-panel">
+          <div class="stack">
+            <div class="card">
+              <div class="card-head" style="flex-wrap:wrap">
+                <h2 class="card-title"><svg width="15" height="15"><use href="#ic-history"/></svg> Bet History</h2>
+                <div class="btn-row" style="width:auto">
+                  <a class="btn btn-ghost btn-sm" href="/api/export?format=csv" download>
+                    <svg width="13" height="13"><use href="#ic-download"/></svg><span>CSV</span>
+                  </a>
+                  <a class="btn btn-ghost btn-sm" href="/api/export?format=json" download>
+                    <svg width="13" height="13"><use href="#ic-download"/></svg><span>JSON</span>
+                  </a>
+                  <button class="btn btn-danger btn-sm" onclick="showResetConfirm(true)">
+                    <svg width="13" height="13"><use href="#ic-trash"/></svg><span>Reset</span>
+                  </button>
+                </div>
+              </div>
+
+              <div id="resetConfirmBar" class="confirm-bar">
+                <span>Clear all saved rounds, P/L, equity curve, and bet history?</span>
+                <div class="btn-row" style="width:auto">
+                  <button class="btn btn-solid-danger btn-sm" onclick="confirmReset()">Yes, Reset</button>
+                  <button class="btn btn-ghost btn-sm" onclick="showResetConfirm(false)">Cancel</button>
+                </div>
+              </div>
+
+              <div class="chip-row" style="margin-bottom:10px">
+                <button class="chip active" data-hf="all" onclick="setHistFilter('all')">All</button>
+                <button class="chip" data-hf="win" onclick="setHistFilter('win')">Win</button>
+                <button class="chip" data-hf="loss" onclick="setHistFilter('loss')">Loss</button>
+              </div>
+
+              <div id="historyBox" class="hist-list">
+                <div class="empty-state">
+                  <svg width="28" height="28"><use href="#ic-history"/></svg>
+                  <strong>No bets recorded yet</strong>
+                  <span>Start the bot to track every round</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head" style="flex-wrap:wrap">
+                <h2 class="card-title"><svg width="15" height="15"><use href="#ic-zap"/></svg> Activity Logs</h2>
+                <div class="btn-row" style="width:auto">
+                  <button class="btn btn-ghost btn-sm" onclick="copyLogs()">
+                    <svg width="13" height="13"><use href="#ic-copy"/></svg><span>Copy</span>
+                  </button>
+                  <button class="btn btn-ghost btn-sm" onclick="clearServerLogs()">
+                    <svg width="13" height="13"><use href="#ic-trash"/></svg><span>Clear</span>
+                  </button>
+                </div>
+              </div>
+              <div class="field-grid" style="margin-bottom:10px;align-items:center">
+                <div class="chip-row">
+                  <button class="chip active" data-lf="ALL" onclick="setLogLevel('ALL')">All</button>
+                  <button class="chip" data-lf="INFO" onclick="setLogLevel('INFO')">Info</button>
+                  <button class="chip" data-lf="WARN" onclick="setLogLevel('WARN')">Warn</button>
+                  <button class="chip" data-lf="ERROR" onclick="setLogLevel('ERROR')">Error</button>
+                </div>
+                <input id="logSearch" type="search" placeholder="Search logs…" oninput="pollLogs()">
+              </div>
+              <div id="logs" class="log-box">Waiting for server logs…</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── TAB 5: SETTINGS ─── -->
+        <div id="tab-settings" class="tab-panel">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head">
+                <h2 class="card-title"><svg width="15" height="15"><use href="#ic-send"/></svg> Telegram Control</h2>
+                <span id="tgStatusBadge" class="badge loss">NOT CONNECTED</span>
+              </div>
+
+              <div id="tgDisconnectedView">
+                <div class="field">
+                  <label for="tgLinkCode">Link Code</label>
+                  <input id="tgLinkCode" type="text" placeholder="A1B2C3" maxlength="10" autocomplete="off" style="text-transform:uppercase;font-family:var(--font-mono);letter-spacing:0.12em;text-align:center;font-weight:700;font-size:16px">
+                  <div class="field-hint" style="margin-top:8px">Send <code>/start</code> to the bot → copy 6-char code → paste here</div>
+                </div>
+                <div class="btn-row" style="margin-top:12px">
+                  <button class="btn btn-primary" onclick="connectTelegram()">Connect</button>
+                  <a id="tgOpenBtn" href="https://t.me/GOKU_BET_UPDATE_bot" target="_blank" rel="noopener" class="btn btn-ghost" style="text-decoration:none">
+                    <svg width="14" height="14"><use href="#ic-send"/></svg>
+                    <span>Open Bot</span>
+                  </a>
+                </div>
+                <div id="tgMsg" class="msg"></div>
+                <div class="field-hint" style="margin-top:16px;line-height:1.8">
+                  <strong>How to connect:</strong><br>
+                  1. Tap <b>Open Bot</b> → send <code>/start</code><br>
+                  2. Bot replies with a 6-char code<br>
+                  3. Copy the code → paste in <b>Link Code</b> above<br>
+                  4. Tap <b>Connect</b>
+                </div>
+              </div>
+
+              <div id="tgConnectedView" style="display:none">
+                <div class="tg-connected-box">
+                  <div class="tg-connected-row">
+                    <span class="tg-connected-label">Telegram Account</span>
+                    <span id="tgConnectedUsername" class="mono">@—</span>
+                  </div>
+                  <div class="tg-connected-row">
+                    <span class="tg-connected-label">Chat ID</span>
+                    <span id="tgConnectedChatId" class="mono">—</span>
+                  </div>
+                  <div class="tg-connected-row">
+                    <span class="tg-connected-label">Connected</span>
+                    <span id="tgConnectedAt" class="mono">—</span>
+                  </div>
+                </div>
+                <div class="btn-row" style="margin-top:12px">
+                  <a id="tgOpenBtn2" href="https://t.me/GOKU_BET_UPDATE_bot" target="_blank" rel="noopener" class="btn btn-ghost" style="text-decoration:none">
+                    <svg width="14" height="14"><use href="#ic-send"/></svg>
+                    <span>Open Bot</span>
+                  </a>
+                  <button class="btn btn-danger" onclick="disconnectTelegram()">Disconnect</button>
+                </div>
+                <div class="field-hint" style="margin-top:14px">Control the bot from Telegram with /status, /stop, /pause, /history, /wingo30s</div>
+              </div>
+            </div>
+
+            <div class="stack">
+              <div class="card">
+                <div class="card-head">
+                  <h2 class="card-title"><svg width="15" height="15"><use href="#ic-settings"/></svg> Preferences</h2>
+                </div>
+                <div class="toggle-row">
+                  <div>
+                    <div class="toggle-title">Sound Chimes</div>
+                    <div class="toggle-desc">Play subtle audio cue on bet Win / Loss</div>
+                  </div>
+                  <label class="switch">
+                    <input id="prefSound" type="checkbox" onchange="saveUiPrefs()">
+                    <span class="slider"></span>
+                  </label>
+                </div>
+
+                <div class="toggle-row">
+                  <div>
+                    <div class="toggle-title">Black / Dark Theme</div>
+                    <div class="toggle-desc">Switch to black (dark) mode · OFF = white primary</div>
+                  </div>
+                  <label class="switch">
+                    <input id="prefTheme" type="checkbox" onchange="toggleTheme(this.checked)">
+                    <span class="slider"></span>
+                  </label>
+                </div>
+                <div class="toggle-row">
+                  <div>
+                    <div class="toggle-title">Browser Session</div>
+                    <div class="toggle-desc">Open or switch site login account</div>
+                  </div>
+                  <button class="btn btn-ghost btn-sm" onclick="showPage('login')">Manage Login</button>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <h2 class="card-title"><svg width="15" height="15"><use href="#ic-eye"/></svg> Live Browser Screen</h2>
+                  <button id="btnToggleLive" class="btn btn-ghost btn-sm" onclick="toggleLive()">Show Screen</button>
+                </div>
+                <div class="btn-row">
+                  <button class="btn btn-ghost btn-sm" onclick="doOpen()">
+                    <svg width="14" height="14"><use href="#ic-globe"/></svg><span>Open Site URL</span>
+                  </button>
+                  <button class="btn btn-ghost btn-sm" onclick="doReloadBrowser()">
+                    <svg width="14" height="14"><use href="#ic-refresh"/></svg><span>Reload Browser</span>
+                  </button>
+                </div>
+                <div id="liveWrap" class="live-wrap">
+                  <div id="dragBadge" class="drag-badge">
+                    <svg width="11" height="11"><use href="#ic-zap"/></svg><span>DRAGGING</span>
+                  </div>
+                  <img id="liveImg" alt="Live remote browser view" draggable="false">
+                </div>
+                <div class="field-hint" style="text-align:center;margin-top:8px">Tap to click · Drag to scroll inside remote browser</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Mobile navigation">
+    <button class="bnav-item active" data-tab="overview" onclick="switchTab('overview')">
+      <svg width="19" height="19"><use href="#ic-home"/></svg><span>Overview</span>
+    </button>
+    <button class="bnav-item" data-tab="strategy" onclick="switchTab('strategy')">
+      <svg width="19" height="19"><use href="#ic-sliders"/></svg><span>Strategy</span>
+    </button>
+    <button class="bnav-item bnav-thunder" onclick="openQuickStats()" title="Session Stats">
+      <svg width="19" height="19"><use href="#ic-zap"/></svg><span>Stats</span>
+    </button>
+    <button class="bnav-item" data-tab="history" onclick="switchTab('history')">
+      <svg width="19" height="19"><use href="#ic-history"/></svg><span>History</span>
+    </button>
+    <button class="bnav-item" data-tab="settings" onclick="switchTab('settings')">
+      <svg width="19" height="19"><use href="#ic-settings"/></svg><span>Settings</span>
+    </button>
+  </nav>
+
+  <!-- Quick Stats Modal -->
+  <div id="quickStatsModal" class="qs-modal" onclick="if(event.target===this)closeQuickStats()">
+    <div class="qs-sheet">
+      <div class="qs-head">
+        <h3 class="qs-title">Win / Loss Results</h3>
+        <button class="btn-icon" onclick="closeQuickStats()" title="Close">
+          <svg width="18" height="18"><use href="#ic-x"/></svg>
+        </button>
+      </div>
+      <div id="qsBetList" class="bet-feed qs-bet-list">
+        <div class="empty-state">
+          <svg width="24" height="24"><use href="#ic-history"/></svg>
+          <strong>No bets yet</strong>
+          <span>Start the bot to see results here</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CAPTCHA MIRROR (global overlay, works on any page) ═══ -->
+<div id="mirrorOverlay" class="mirror-overlay">
+
+
+    <div id="mirrorCard" class="mirror-card" >
+      <div id="mirrorState" class="mirror-state">
+        <span>Waiting for CAPTCHA…</span>
+        <span id="livePill" class="live-pill">LIVE</span>
+      </div>
+      <div id="mirrorBody" >
+        <div id="mirrorImgWrap" style="position:relative">
+          <img id="mirrorImg" alt="captcha" draggable="false">
+          <img id="mirrorPiece" alt="" draggable="false" style="display:none;position:absolute;top:0;left:0;height:100%;width:auto;pointer-events:none">
+        </div>
+        <div id="mirrorTrack">
+          <div id="mirrorFill"></div>
+          <div id="mirrorLabel">Hold and slide to verify</div>
+          <div id="mirrorThumb">&#187;</div>
+        </div>
+        <div class="refresh-row">
+          <button class="btn btn-ghost btn-sm" onclick="mirrorRefresh(false)">Refresh</button>
+          <button class="btn btn-ghost btn-sm" onclick="doReloadPage()">Reload &amp; Re-login</button>
+        </div>
+      </div>
+    </div>
+
+<script src="/script.js?v=20261230c"></script>
+<script src="/tracker.js?v=20261230c"></script>
+</div>
+</div>
+
+</body>
+</html>

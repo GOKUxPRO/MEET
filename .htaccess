@@ -1,0 +1,30 @@
+Options -Indexes
+RewriteEngine On
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|js|css)$">
+    Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+    Header set Pragma "no-cache"
+  </FilesMatch>
+</IfModule>
+
+# Block direct access to sensitive files/folders and hidden dotfiles
+RewriteRule (^|/)\. - [F,L]
+RewriteRule ^(start\.sh|data/|app/|php-worker/) - [F,L]
+
+# Serve root -> public/index.html
+RewriteRule ^$ public/index.html [L]
+
+# Route API requests -> public/index.php
+RewriteRule ^api/ public/index.php [L,QSA]
+
+# Serve static assets from public/
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{DOCUMENT_ROOT}/public/$1 -f
+RewriteRule ^(.*)$ public/$1 [L]
+
+# Fallback to public/index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ public/index.php [L,QSA]

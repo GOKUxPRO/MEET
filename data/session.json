@@ -1,0 +1,146 @@
+{
+    "sessionId": null,
+    "running": false,
+    "paused": false,
+    "starting": false,
+    "waitingForWinGo": false,
+    "rounds": 0,
+    "wins": 0,
+    "losses": 0,
+    "pnl": 0,
+    "stake": 10,
+    "lossStreak": 0,
+    "lastIssue": "20261228100051938",
+    "pending": null,
+    "startedAt": "2026-12-28T16:08:13+00:00",
+    "stoppedAt": "2026-12-30T13:24:10+00:00",
+    "stopReason": "Stopped by user",
+    "lastError": null,
+    "opts": {
+        "mode": "ai",
+        "streakLen": 1,
+        "baseAmount": 10,
+        "progression": "martingale",
+        "martingaleMult": 2,
+        "maxStake": 200,
+        "maxLossStreak": 5,
+        "takeProfit": 0,
+        "stopLoss": 0,
+        "maxRounds": 0,
+        "gameCode": "WinGo_30S",
+        "betDelayMs": 600,
+        "minTimeLeft": 5,
+        "dryRun": true,
+        "sequence": "",
+        "aiMinConfidence": 0.1499999999999999944488848768742172978818416595458984375
+    },
+    "timeLeft": 22,
+    "dryRun": true,
+    "history": [],
+    "equityCurve": [],
+    "stakeIndex": 0,
+    "sequence": null,
+    "prediction": {
+        "choice": null,
+        "confidence": 0,
+        "source": "rules",
+        "skipped": true,
+        "reason": "not enough history",
+        "breakdown": []
+    },
+    "localPrediction": {
+        "choice": null,
+        "confidence": 0,
+        "source": "rules",
+        "skipped": true,
+        "reason": "not enough history",
+        "breakdown": []
+    },
+    "trend": {
+        "total": 10,
+        "big": 5,
+        "small": 5,
+        "bigPct": 50,
+        "smallPct": 50,
+        "currentStreak": {
+            "side": "SMALL",
+            "count": 3
+        },
+        "maxBigStreak": 3,
+        "maxSmallStreak": 3,
+        "numberFreq": [
+            0,
+            0,
+            0,
+            3,
+            2,
+            0,
+            3,
+            0,
+            1,
+            1
+        ],
+        "hotNumber": 3,
+        "coldNumber": 0
+    },
+    "lastDraws": [
+        {
+            "issue": "20261228100051938",
+            "number": 4
+        },
+        {
+            "issue": "20261228100051937",
+            "number": 3
+        },
+        {
+            "issue": "20261228100051936",
+            "number": 3
+        },
+        {
+            "issue": "20261228100051935",
+            "number": 6
+        },
+        {
+            "issue": "20261228100051934",
+            "number": 8
+        },
+        {
+            "issue": "20261228100051933",
+            "number": 9
+        },
+        {
+            "issue": "20261228100051932",
+            "number": 3
+        },
+        {
+            "issue": "20261228100051931",
+            "number": 4
+        },
+        {
+            "issue": "20261228100051930",
+            "number": 6
+        },
+        {
+            "issue": "20261228100051929",
+            "number": 6
+        }
+    ],
+    "stats": {
+        "totalWagered": 0,
+        "totalWon": 0,
+        "totalLost": 0,
+        "biggestWin": 0,
+        "biggestLoss": 0,
+        "winStreak": 0,
+        "lossStreakStats": 0,
+        "maxWinStreak": 0,
+        "maxLossStreak": 0,
+        "skippedRounds": 2,
+        "winRate": 0,
+        "roiPct": 0,
+        "avgStake": 0,
+        "drawdown": 0,
+        "peakPnl": 0
+    },
+    "updatedAt": "2026-12-30T13:24:10+00:00"
+}
